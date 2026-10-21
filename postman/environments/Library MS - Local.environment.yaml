@@ -1,0 +1,46 @@
+name: 'Library MS - Local'
+values:
+  - key: base_url
+    value: 'http://localhost:3000'
+    type: default
+    enabled: true
+  - key: access_token
+    value: ''
+    type: secret
+    enabled: true
+  - key: member_id
+    value: ''
+    type: default
+    enabled: true
+  - key: book_id
+    value: ''
+    type: default
+    enabled: true
+  - key: author_id
+    value: ''
+    type: default
+    enabled: true
+  - key: category_id
+    value: ''
+    type: default
+    enabled: true
+  - key: publisher_id
+    value: ''
+    type: default
+    enabled: true
+  - key: copy_id
+    value: ''
+    type: default
+    enabled: true
+  - key: loan_id
+    value: ''
+    type: default
+    enabled: true
+  - key: reservation_id
+    value: ''
+    type: default
+    enabled: true
+  - key: fine_id
+    value: ''
+    type: default
+    enabled: true

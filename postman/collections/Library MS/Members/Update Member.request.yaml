@@ -1,0 +1,20 @@
+$kind: http-request
+order: 3000
+url: '{{base_url}}/api/v1/members/{{member_id}}'
+method: PUT
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "John Updated",
+      "phone": 9876543211,
+      "address": "456 New Street, Springfield"
+    }

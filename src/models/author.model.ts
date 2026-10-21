@@ -2,7 +2,10 @@ import mongoose, { Schema, Document } from "mongoose";
 
 export interface IAuthor extends Document {
   name: string;
-  profilePic: string;
+  profilePic: {
+    publicId: string,
+    url: string
+  };
   bio: string;
 }
 
@@ -15,7 +18,8 @@ const authorSchema = new Schema<IAuthor>({
     type: String
   },
   profilePic: {
-    type: String,
+    publicId: String,
+    url: String
   }
 }, { timestamps: true });
 

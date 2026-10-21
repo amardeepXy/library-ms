@@ -1,0 +1,27 @@
+$kind: http-request
+order: 3000
+url: '{{base_url}}/api/v1/books'
+method: POST
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "The Great Gatsby",
+      "description": "A novel about the American dream set in the Jazz Age of the 1920s.",
+      "isbn": "978-0-7432-7356-5",
+      "authors": ["{{author_id}}"],
+      "categories": ["{{category_id}}"],
+      "publisher": "{{publisher_id}}",
+      "publishedAt": "1925-04-10",
+      "language": "English",
+      "edition": 1,
+      "tags": ["classic", "fiction", "american-literature"]
+    }

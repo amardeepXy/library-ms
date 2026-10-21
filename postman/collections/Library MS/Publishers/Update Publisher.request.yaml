@@ -1,0 +1,20 @@
+$kind: http-request
+order: 4000
+url: '{{base_url}}/api/v1/publishers/{{publisher_id}}'
+method: PUT
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Scribner Books",
+      "address": "1230 Avenue of the Americas, New York, NY 10020",
+      "website": "https://www.scribnerbooks.com"
+    }

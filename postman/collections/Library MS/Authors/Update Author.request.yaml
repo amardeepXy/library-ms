@@ -1,0 +1,19 @@
+$kind: http-request
+order: 4000
+url: '{{base_url}}/api/v1/authors/{{author_id}}'
+method: PUT
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "F. Scott Fitzgerald",
+      "bio": "Updated bio for F. Scott Fitzgerald, an American novelist."
+    }

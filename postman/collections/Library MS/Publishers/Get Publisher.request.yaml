@@ -1,0 +1,9 @@
+$kind: http-request
+order: 2000
+url: '{{base_url}}/api/v1/publishers/{{publisher_id}}'
+method: GET
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'

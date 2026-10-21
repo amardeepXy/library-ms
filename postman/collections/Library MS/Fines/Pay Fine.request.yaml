@@ -1,0 +1,19 @@
+$kind: http-request
+order: 4000
+url: '{{base_url}}/api/v1/fines/{{fine_id}}/pay'
+method: PATCH
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "amount": 50,
+      "paidAt": "2025-01-26T10:00:00.000Z"
+    }

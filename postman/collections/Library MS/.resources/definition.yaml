@@ -1,0 +1,26 @@
+$kind: collection
+name: Library MS
+description: 'API collection for the Library Management System covering Books, Authors, Categories, Publishers, Book Copies, Members, Loans, Reservations, and Fines.'
+variables:
+  - key: base_url
+    value: 'http://localhost:3000'
+  - key: access_token
+    value: ''
+  - key: member_id
+    value: ''
+  - key: book_id
+    value: ''
+  - key: author_id
+    value: ''
+  - key: category_id
+    value: ''
+  - key: publisher_id
+    value: ''
+  - key: copy_id
+    value: ''
+  - key: loan_id
+    value: ''
+  - key: reservation_id
+    value: ''
+  - key: fine_id
+    value: ''

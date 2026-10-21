@@ -1,0 +1,20 @@
+$kind: http-request
+order: 3000
+url: '{{base_url}}/api/v1/loans'
+method: POST
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "memberId": "{{member_id}}",
+      "bookCopyId": "{{copy_id}}",
+      "dueAt": "2025-02-15T00:00:00.000Z"
+    }

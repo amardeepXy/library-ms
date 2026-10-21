@@ -1,0 +1,9 @@
+$kind: http-request
+order: 4000
+url: '{{base_url}}/api/v1/book-copies/{{copy_id}}'
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'

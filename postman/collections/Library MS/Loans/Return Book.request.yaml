@@ -1,0 +1,18 @@
+$kind: http-request
+order: 4000
+url: '{{base_url}}/api/v1/loans/{{loan_id}}/return'
+method: PATCH
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "returnedAt": "2025-01-20T10:30:00.000Z"
+    }

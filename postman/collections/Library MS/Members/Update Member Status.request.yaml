@@ -1,0 +1,18 @@
+$kind: http-request
+order: 5000
+url: '{{base_url}}/api/v1/members/{{member_id}}/status'
+method: PATCH
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "SUSPENDED"
+    }

@@ -1,12 +1,13 @@
-import type { ErrorRequestHandler} from "express";
+import type { Response, Request, NextFunction } from "express";
+import mongoose from "mongoose";
+import { ErrorResponse } from "../utils/errorResponse.ts";
 
-export const globalErrHandler:ErrorRequestHandler = (err, req, res, next) => {
-    console.error(err);
+export function globalErrHandler(err: any, _: Request, res: Response, _next: NextFunction) {
+  if (err instanceof mongoose.Error) {
+    console.log("DB ERROR: ", err);
+    return res.status(500).json(new ErrorResponse(500, "Database Error", [err]))
+  }
 
-    return res.status(500).json({
-        success: false,
-        statusCode:  500,
-        message: "Internal Server Error"
-    })
-    
+  console.log("Application Error: \n", err);
+  res.status(500).json(new ErrorResponse(err.statusCode ?? 500, "Internal server Error", [err]));
 }

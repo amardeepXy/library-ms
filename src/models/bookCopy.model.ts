@@ -25,7 +25,7 @@ const bookCopySchema = new Schema<IBookCopy>({
   }
 }, {
   timestamps: {
-    createdAt: addedAt,
+    createdAt: "addedAt",
     updatedAt: true
   }
 });

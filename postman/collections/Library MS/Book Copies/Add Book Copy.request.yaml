@@ -1,0 +1,19 @@
+$kind: http-request
+order: 2000
+url: '{{base_url}}/api/v1/books/{{book_id}}/copies'
+method: POST
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "accessionNumber": "ACC-2024-001",
+      "status": "AVAILABLE"
+    }

@@ -1,0 +1,17 @@
+$kind: http-request
+order: 1000
+url: '{{base_url}}/api/v1/fines'
+method: GET
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+queryParams:
+  - key: page
+    value: '1'
+  - key: limit
+    value: '10'
+  - key: status
+    value: ''
+    disabled: true

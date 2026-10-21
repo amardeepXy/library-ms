@@ -1,0 +1,23 @@
+$kind: http-request
+order: 3000
+url: '{{base_url}}/api/v1/authors'
+method: POST
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "F. Scott Fitzgerald",
+      "bio": "Francis Scott Key Fitzgerald was an American novelist and short story writer, widely regarded as one of the greatest American writers of the 20th century.",
+      "profilePic": {
+        "publicId": "authors/fitzgerald_profile",
+        "url": "https://example.com/images/fitzgerald.jpg"
+      }
+    }

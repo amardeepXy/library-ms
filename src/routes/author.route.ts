@@ -1,3 +1,6 @@
 import { Router } from "express";
+import { createAuthor } from "../controllers";
 
-const authorRouter = Router();
+export const authorRouter = Router();
+
+authorRouter.post("/", createAuthor);
