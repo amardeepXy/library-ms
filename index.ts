@@ -2,12 +2,11 @@ import { app } from "./src/app";
 import { envConfig } from "./src/configs/env.config";
 import { connectDb } from "./src/db/dbConfig";
 
-try {
-  await connectDb();
-} catch (err) {
-  console.log("FAILED TO START DB: \n", err);
-  process.exit(1);
-}
+console.log("Connecting MONGODB...");
+console.time("db");
+await connectDb();
+console.timeEnd("db");
+console.timeLog("db", "DB Connection time: ");
 
 app.listen(envConfig.PORT, (err) => {
   if (err) {

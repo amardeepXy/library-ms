@@ -1,10 +1,10 @@
 import z from "zod";
 
 export const createAuthorSchema = z.object({
-  name: z.string("name of the author")
+  name: z.string("Author name is required")
     .min(3, "Name cannot be less than 3 characters")
     .max(75, "Name cannot be more than 75 characters"),
-  bio: z.string("Bio of the author")
+  bio: z.string("Author bio is required")
     .min(10, "Author Bio cannot be less than 10 characters"),
   profilePic: z.object({
     publicId: z.string("Public Id of the author pp"),
